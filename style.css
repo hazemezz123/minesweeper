@@ -1,66 +1,174 @@
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: system-ui, sans-serif; display: flex; justify-content: center; padding-top: 40px; background: #f0f0f0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+  padding-top: 40px;
+  background: #f0f0f0;
+}
 
-#app { display: flex; flex-direction: column; align-items: center; }
+#app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 
 /* Difficulty screen */
-.screen-difficulty { text-align: center; }
-.screen-difficulty h1 { font-size: 2rem; margin-bottom: 24px; color: #333; }
-.difficulty-btn {
-  display: block; width: 280px; padding: 14px 20px; margin: 8px 0; border: 1px solid #ccc;
-  border-radius: 8px; background: #fff; cursor: pointer; font-size: 1rem; text-align: left;
+.screen-difficulty {
+  text-align: center;
 }
-.difficulty-btn .name { font-weight: 600; display: block; }
-.difficulty-btn .info { font-size: 0.85rem; color: #666; }
-.difficulty-btn:hover { background: #e8e8e8; }
+.screen-difficulty h1 {
+  font-size: 2rem;
+  margin-bottom: 24px;
+  color: #333;
+}
+.difficulty-btn {
+  display: block;
+  width: 280px;
+  padding: 14px 20px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+  text-align: left;
+}
+.difficulty-btn .name {
+  font-weight: 600;
+  display: block;
+}
+.difficulty-btn .info {
+  font-size: 0.85rem;
+  color: #666;
+}
+.difficulty-btn:hover {
+  background: #e8e8e8;
+}
 
 /* Game header */
 .game-header {
-  display: flex; justify-content: space-between; align-items: center;
-  width: 100%; padding: 8px 12px; margin-bottom: 8px;
-  background: #ddd; border: 2px solid #bbb; border-radius: 4px; font-size: 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  background: #ddd;
+  border: 2px solid #bbb;
+  border-radius: 4px;
+  font-size: 1.2rem;
 }
-#face-btn { cursor: pointer; font-size: 1.4rem; }
+#face-btn {
+  cursor: pointer;
+  font-size: 1.4rem;
+}
 
 /* Board */
-.board { display: grid; gap: 1px; background: #bbb; border: 2px solid #bbb; }
+.board {
+  display: grid;
+  gap: 1px;
+  background: #bbb;
+  border: 2px solid #bbb;
+}
 .cell {
-  width: 30px; height: 30px; border: none; cursor: pointer;
-  display: flex; align-items: center; justify-content: center; font-size: 12px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
 }
 .cell.hidden {
-  background: #c0c0c0; cursor: pointer;
-  border-top: 2px solid #fff; border-left: 2px solid #fff;
-  border-bottom: 2px solid #808080; border-right: 2px solid #808080;
+  background: #c0c0c0;
+  cursor: pointer;
+  border-top: 2px solid #fff;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #808080;
+  border-right: 2px solid #808080;
 }
 .cell.hidden:active {
-  border-top: 1px solid #808080; border-left: 1px solid #808080;
-  border-bottom: none; border-right: none; border-width: 1px;
+  border-top: 1px solid #808080;
+  border-left: 1px solid #808080;
+  border-bottom: none;
+  border-right: none;
+  border-width: 1px;
 }
-.cell.revealed { background: #d0d0d0; border: 1px solid #bbb; }
-.cell.flagged { background: #c0c0c0; color: #c00; border: none; cursor: default; }
-.cell.mine { background: #c0c0c0; color: #333; border: 1px solid #bbb; }
-.cell.n1 { color: #00f; }
-.cell.n2 { color: #080; }
-.cell.n3 { color: #c00; }
-.cell.n4 { color: #000080; }
-.cell.n5 { color: #800000; }
-.cell.n6 { color: #008080; }
-.cell.n7 { color: #000; }
-.cell.n8 { color: #808080; }
+.cell.revealed {
+  background: #d0d0d0;
+  border: 1px solid #bbb;
+}
+.cell.flagged {
+  background: #c0c0c0;
+  color: #c00;
+  border: none;
+  cursor: default;
+}
+.cell.mine {
+  background: #c0c0c0;
+  color: #333;
+  border: 1px solid #bbb;
+}
+.cell.n1 {
+  color: #00f;
+}
+.cell.n2 {
+  color: #080;
+}
+.cell.n3 {
+  color: #c00;
+}
+.cell.n4 {
+  color: #000080;
+}
+.cell.n5 {
+  color: #800000;
+}
+.cell.n6 {
+  color: #008080;
+}
+.cell.n7 {
+  color: #000;
+}
+.cell.n8 {
+  color: #808080;
+}
 
 /* Overlay */
 .overlay {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.4);
-  display: flex; align-items: center; justify-content: center;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .dialog {
-  background: #fff; padding: 32px 48px; border-radius: 12px;
-  text-align: center; box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+  background: #fff;
+  padding: 32px 48px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
 }
-.dialog h2 { font-size: 1.6rem; margin-bottom: 16px; }
+.dialog h2 {
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+}
 .play-again-btn {
-  padding: 10px 28px; font-size: 1rem; border: none; border-radius: 6px;
-  background: #4a90d9; color: #fff; cursor: pointer;
+  padding: 10px 28px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  background: #4a90d9;
+  color: #fff;
+  cursor: pointer;
 }
-.play-again-btn:hover { background: #357abd; }
+.play-again-btn:hover {
+  background: #357abd;
+}
